@@ -1,0 +1,62 @@
+name: evottingg
+description: A new Flutter project.
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  email_validator: ^2.1.17
+
+  cupertino_icons: ^1.0.2
+  font_awesome_flutter: ^9.2.0
+  http: ^0.13.3
+#  file_pic/ker:
+  image_picker: ^0.8.3+2
+  dio: ^4.0.0
+  shared_preferences: ^2.0.6
+  path: ^1.6.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_launcher_icons: "^0.14.3"
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/C-EV.jpg"
+
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/F1.jpg
+    - assets/F2.jpg
+    - assets/F3.jpg
+    - assets/F4.jpg
+    - assets/F5.jpg
+    - assets/F6.jpg
+    - assets/F7.jpg
+    - assets/F8.jpg
+    - assets/F9.jpg
+    - assets/F10.jpg
+
+  fonts:
+    - family: Marcellus
+      fonts:
+        - asset: assets/fonts/Marcellus-Regular.ttf
+
+    - family: Lato
+      fonts:
+        - asset: assets/fonts/Lato-Black.ttf
+        - asset: assets/fonts/Lato-Bold.ttf
+        - asset: assets/fonts/Lato-Regular.ttf
