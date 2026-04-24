@@ -1,0 +1,173 @@
+{% extends  'admin/index.html'%}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+    <!-- Include jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    // Get today's date in YYYY-MM-DD format
+    var today = new Date();
+    var dd = String(today.getDate()).padStart(2, '0');
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var yyyy = today.getFullYear();
+    var todayDate = yyyy + '-' + mm + '-' + dd;
+
+    // Set min date for nomination start date
+    $("#textfield4").attr("min", todayDate);
+
+    // Ensure nomination end date is greater than or equal to nomination start date
+    $("#textfield4, #textfield5").change(function() {
+        var nominationStartDate = $("#textfield4").val();
+        $("#textfield5").attr("min", nominationStartDate); // Set min for nomination end date
+
+        var nominationEndDate = $("#textfield5").val();
+        if (nominationEndDate < nominationStartDate) {
+            alert("Nomination end date must be greater than or equal to nomination start date.");
+            $("#textfield5").val('');
+        }
+
+        // Set min election date to be greater than nomination end date
+        $("#textfield").attr("min", nominationEndDate);
+    });
+
+    // Ensure election date is greater than nomination end date
+    $("#textfield5").change(function() {
+        var nominationEndDate = $("#textfield5").val();
+        $("#textfield").attr("min", nominationEndDate);
+    });
+
+    // Ensure result publishing date is greater than or equal to election date
+    $("#textfield").change(function() {
+        var electionDate = $("#textfield").val();
+        $("#textfield6").attr("min", electionDate);
+    });
+
+    // Validate result publishing time if election date and result date are the same
+    $("#textfield6, #textfield7").change(function() {
+        var electionDate = $("#textfield").val();
+        var resultPublishDate = $("#textfield6").val();
+        var endTime = $("#textfield3").val();
+        var resultTime = $("#textfield7").val();
+
+        if (resultPublishDate === electionDate) {
+            $("#textfield7").attr("min", endTime); // Set min result publish time
+            if (resultTime <= endTime) {
+                alert("Result publishing time must be greater than the election end time.");
+                $("#textfield7").val('');
+            }
+        }
+    });
+
+    // Form validation on submit
+    $("form").submit(function(event) {
+        var nominationStartDate = $("#textfield4").val();
+        var nominationEndDate = $("#textfield5").val();
+        var electionDate = $("#textfield").val();
+        var resultPublishDate = $("#textfield6").val();
+        var startTime = $("#textfield2").val();
+        var endTime = $("#textfield3").val();
+        var resultTime = $("#textfield7").val();
+
+        if (nominationEndDate < nominationStartDate) {
+            alert("Nomination end date must be greater than or equal to nomination start date.");
+            event.preventDefault();
+            return false;
+        }
+
+        if (electionDate <= nominationEndDate) {
+            alert("Election date must be greater than nomination end date.");
+            event.preventDefault();
+            return false;
+        }
+
+        if (resultPublishDate < electionDate) {
+            alert("Result publishing date must be greater than or equal to the election date.");
+            event.preventDefault();
+            return false;
+        }
+
+        if (endTime <= startTime) {
+            alert("End time must be greater than start time.");
+            event.preventDefault();
+            return false;
+        }
+
+        if (resultPublishDate === electionDate && resultTime <= endTime) {
+            alert("Result publishing time must be greater than the election end time.");
+            event.preventDefault();
+            return false;
+        }
+
+        return true;
+    });
+});
+
+
+</script>
+</head>
+
+<body>
+<form action="/edit_election_post/{{ data.id }}" method="post">
+ <table border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+        <tr>
+            <td><b>NOMINATION START DATE</b></td>
+            <td><label for="textfield4"></label>
+                <input type="date" name="textfield4" id="textfield4" class="form-control" min="{{ rdate }}" required />
+            </td>
+        </tr>
+        <tr>
+            <td><b>NOMINATION END DATE</b></td>
+            <td><label for="textfield5"></label>
+                <input type="date" name="textfield5" id="textfield5" min="{{ rdate }}" class="form-control" required />
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>ELECTION DATE</b></td>
+            <td><label for="textfield"></label>
+                <input type="date" name="textfield" id="textfield" class="form-control" required />
+            </td>
+        </tr>
+        <tr>
+            <td><b>START TIME</b></td>
+            <td><label for="textfield2"></label>
+                <input type="time" name="textfield2" id="textfield2" class="form-control" required />
+            </td>
+        </tr>
+        <tr>
+            <td><b>END TIME</b></td>
+            <td><label for="textfield3"></label>
+                <input type="time" name="textfield3" id="textfield3" class="form-control" required />
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>RESULT PUBLISHING DATE</b></td>
+            <td><label for="textfield6"></label>
+                <input type="date" name="textfield6" id="textfield6" class="form-control" required />
+            </td>
+        </tr>
+        <tr>
+            <td><b>RESULT PUBLISHING TIME</b></td>
+            <td><label for="textfield7"></label>
+                <input type="time" name="textfield7" id="textfield7" class="form-control" required />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div align="center">
+                    <input type="submit" name="button" id="button" value="UPDATE" class="btn btn-dark" />
+                </div>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>
+{% endblock %}

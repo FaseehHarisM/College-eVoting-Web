@@ -1,0 +1,38 @@
+
+{% extends  'HOD/index.html'%}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="" method="get">
+  <table width="357" border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+  <tr>
+      <td width="24"><b>NO</b></td>
+    <td width="66"><b>ELECTION</b></td>
+    <td width="34"><b>POST</b></td>
+    <td width="58"><b>STUDENT</b></td>
+    <td width="47"><b>STATUS</b></td>
+    <td width="78"><b>APPLYING DATE</b></td>
+    <td width="45"><b>REASON</b></td>
+  </tr>
+        {% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ i.ELECTION.start_date }} <br> {{ i.ELECTION.end_date }}</td>
+    <td>{{ i.POST.postname }}</td>
+    <td> {{ i.STUDENT.name }}</td>
+    <td>&nbsp;{{ i.status }}</td>
+    <td>&nbsp;{{ i.applying_date }}</td>
+   <td>&nbsp;{{ i.reason }}</td>
+  </tr>
+        {% endfor %}
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

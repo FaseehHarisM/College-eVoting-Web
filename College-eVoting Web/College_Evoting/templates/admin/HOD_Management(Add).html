@@ -1,0 +1,62 @@
+{% extends  'admin/index.html'%}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="/add_HOD_post" method="post">
+    <table border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+  <tr>
+    <td><b>NAME</b></td>
+    <td><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>PHONE NUMBER</b></td>
+    <td><label for="textfield2"></label>
+      <input type="text" name="textfield2" id="textfield2" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>EMAIL ID</b></td>
+    <td><label for="textfield3"></label>
+      <input type="text" name="textfield3" id="textfield3" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>PIN</b></td>
+    <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" id="textfield4" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>PO</b></td>
+    <td><label for="textfield5"></label>
+      <input type="text" name="textfield5" id="textfield5" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>PLACE</b></td>
+    <td><label for="textfield6"></label>
+      <input type="text" name="textfield6" id="textfield6" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>DEPARTMENT</b></td>
+    <td><select name="select1" class="form-control" >
+      {% for i in data %}
+          <option value="{{ i.id }}">{{ i.name }}</option>
+        {% endfor %}
+    </select></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="enter"><div align="center">
+        <input type="submit" name="button" id="button" value="ADD" class="btn btn-dark" />
+</div>
+    </div></td>
+    </tr>
+    </table>
+</form>
+</body>
+</html>
+{% endblock %}

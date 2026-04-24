@@ -1,0 +1,35 @@
+{% extends  'admin/index.html'%}
+{% block body %}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="" method="get">
+  <table width="357" border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <tr>
+      <td width="24"><b>NO</b></td>
+      <td width="93"><b>DEPARTMENT</b></td>
+      <td width="81"><b>COURSE NAME</b></td>
+      <td width="48"></td>
+    </tr>
+       {% for i in data %}
+    <tr>
+
+
+        <td>&nbsp;{{ forloop.counter }}</td>
+        <td>&nbsp;{{ i.DEPARTMENT.name }}</td>
+        <td>&nbsp;{{ i.coursename }}</td>
+      <td width="48"><p><a href="/edit_course/{{ i.id }}" class="btn btn-dark" style="width: 80%">EDIT</a></p>
+      <p><a href="/delete_course/{{ i.id }}" class="btn btn-dark" style="width: 80%">DELETE</a></p></td>
+    </tr>
+       {% endfor %}
+  </table>
+</form>
+</body>
+</html>
+{% endblock %}

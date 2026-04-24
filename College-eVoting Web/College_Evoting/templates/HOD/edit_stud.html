@@ -1,0 +1,92 @@
+
+{% extends  'HOD/index.html'%}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="/edit_student_HOD_post/{{ data.id }}" method="post" enctype="multipart/form-data">
+<table width="349" border="1">
+  <tr>
+    <td>Name</td>
+    <td><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield" value="{{ data.name }}" /></td>
+  </tr>
+  <tr>
+    <td><b>PHOTO</b></td>
+    <td><label for="textfield"></label>
+        <img src="{{ data.photo }}" height="100" width="100" alt=""/>
+      <input type="file" name="f" id="f" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td>Admission number</td>
+    <td><label for="textfield2"></label>
+      <input type="text" name="textfield2"  id="textfield2" value="{{ data.reg_no }}" /></td>
+  </tr>
+     <tr>
+    <td>Email</td>
+    <td><label for="textfield3"></label>
+      <input type="text" name="textfield3" id="textfield3" value="{{ data.email }}" /></td>
+  </tr>
+  <tr>
+    <td>Phone number</td>
+    <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" id="textfield4"value="{{ data.phone }}"  /></td>
+  </tr>
+  <tr>
+    <td>Pin</td>
+    <td><label for="textfield5"></label>
+      <input type="text" name="textfield5" id="textfield5" value="{{ data.pin }}" /></td>
+  </tr>
+  <tr>
+    <td>PO</td>
+    <td><label for="textfield6"></label>
+      <input type="text" name="textfield6" id="textfield6" value="{{ data.po }}" /></td>
+  </tr>
+  <tr>
+    <td>Semester</td>
+    <td><label for="textfield7"></label>
+       <select name="sem">
+            <option value="1" {% if data.sem == "1" %}selected{% endif %}>1st semester</option>
+            <option value="2" {% if data.sem == "2" %}selected{% endif %}>2nd semester</option>
+            <option value="3" {% if data.sem == "3" %}selected{% endif %}>3rd semester</option>
+            <option value="4" {% if data.sem == "4" %}selected{% endif %}>4th semester</option>
+            <option value="5" {% if data.sem == "5" %}selected{% endif %}>5th semester</option>
+            <option value="6" {% if data.sem == "6" %}selected{% endif %}>6th semester</option>
+            <option value="7" {% if data.sem == "7" %}selected{% endif %}>7th semester</option>
+            <option value="8" {% if data.sem == "8" %}selected{% endif %}>8th semester</option>
+
+        </select></td>
+  </tr>
+  <tr>
+    <td>Course</td>
+    <td><label for="textfield8"></label>
+        <select name="course">
+            {% for i in d1 %}
+            <option value="{{ i.id }}" {% if data.COURSE.id == i.id %}selected{% endif %}>{{ i.DEPARTMENT.name }}-{{ i.coursename }}</option>
+            {% endfor %}
+
+
+        </select></td>
+  </tr>
+  <tr>
+    <td>Batch</td>
+<td>   <select name="batch">
+            {% for i in d2 %}
+            <option value="{{ i.id }}" {% if data.BATCH.id == i.id %}selected{% endif %}>{{ i.start_year }} - {{ i.end_year }}</option>
+            {% endfor %}
+        </select></td>
+  </tr>
+  <tr>
+    <td colspan="2"><center><input type="submit" name="button" id="button" value="Edit" /></center></td>
+    </tr>
+</table>
+
+</form>
+</body>
+</html>
+{% endblock %}

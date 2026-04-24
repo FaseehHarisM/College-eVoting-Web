@@ -1,0 +1,46 @@
+
+{% extends  'HOD/index.html'%}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="" method="get">
+  <table width="357" border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+  <tr>
+      <td width="24"><b>NO</b></td>
+    <td width="105"><b>ELECTION INFORMATION</b></td>
+    <td width="146"><b>CANDIDATES NAME</b></td>
+    <td width="63"><b>PHONE NUMBER</b></td>
+      <td width="18"><b>EMAIL ID</b></td>
+    <td width="9"><b>DEPARTMENT</b></td>
+    <td width="28"><b>RESULT</b></td>
+  </tr>
+    {% for i in data %}
+
+    <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ i.CANDIDATE.ELECTION.date }}<br>
+        {{ i.CANDIDATE.ELECTION.start_date }}<br>
+        {{ i.CANDIDATE.ELECTION.end_date }}<br>
+        {{ i.CANDIDATE.ELECTION.application_start }}<br>
+        {{ i.CANDIDATE.ELECTION.application_enddate }}<br>
+        {{ i.CANDIDATE.ELECTION.result_publishing_date }}<br>
+    </td>
+    <td>{{ i.CANDIDATE.STUDENT.name }}</td>
+    <td>&nbsp;{{ i.CANDIDATE.STUDENT.phone }}</td>
+    <td>{{  i.CANDIDATE.STUDENT.email}}</td>
+    <td>{{ i.CANDIDATE.STUDENT.COURSE.DEPARTMENT.name }}</td>
+    <td>&nbsp;{{ i.result }}</td>
+  </tr>
+        {% endfor %}
+</table>
+
+</form>
+</body>
+</html>
+{% endblock %}

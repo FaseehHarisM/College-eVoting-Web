@@ -1,0 +1,28 @@
+{% extends  'admin/index.html'%}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="post" action="/reject_candidate_post/{{ id }}">
+    <table border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+
+  <tr>
+      <td><b>Reason</b></td>
+    <td>
+      <textarea name="res" cols="45" rows="5" required></textarea> </td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+        <input type="submit" name="button" id="button" value="ADD" class="btn btn-dark" />
+    </div></td>
+    </tr>
+    </table>
+</form>
+</body>
+</html>
+{% endblock %}

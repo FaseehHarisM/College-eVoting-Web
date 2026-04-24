@@ -1,0 +1,41 @@
+
+{% extends  'HOD/index.html'%}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="" method="get">
+  <table width="357" border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+  <tr>
+    <td width="24"><b>NO</b></td>
+    <td width="160"><b>NOMINATION START DATE</b></td>
+    <td width="160"><b>NOMINATION END DATE</b></td>
+    <td width="48"><b>ELECTION DATE</b></td>
+    <td width="87"><b>START TIME</b></td>
+    <td width="83"><b>END TIME</b></td>
+    <td width="138"><b>RESULT PUBLISHING DATE</b></td>
+    <td width="93">&nbsp;</td>
+  </tr>
+    {% for i in data %}
+
+  <tr>
+    <td>{{ forloop.counter }} </td>
+    <td>{{ i.application_start }}&nbsp;</td>
+    <td>{{ i.application_enddate }}</td>
+    <td>{{ i.date }} </td>
+    <td>{{ i.start_date }}</td>
+    <td>{{ i.end_date }}</td>
+    <td>{{ i.result_publishing_date }}</td>
+      <td><p><a href="/view_candidates_HOD/{{ i.id }}" class="btn btn-dark" style="width: 80%">VIEW CANDIDATES</a></p></td>
+  </tr>
+    {% endfor %}
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

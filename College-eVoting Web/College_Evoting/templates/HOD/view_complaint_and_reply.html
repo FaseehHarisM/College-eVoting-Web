@@ -1,0 +1,41 @@
+
+{% extends  'HOD/index.html'%}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="" method="get">
+  <table width="357" border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+  <tr>
+    <td width="29"><b>NO</b></td>
+    <td width="70"><b>STUDENT</b></td>
+    <td width="45"><b>DATE</b></td>
+    <td width="98"><b>COMPLAINT</b></td>
+    <td width="54"><b>REPLY</b></td>
+    <td width="100"><b>REPLY DATE</b></td>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>&nbsp;{{ forloop.counter }}</td>
+    <td>&nbsp;{{ i.STUDENT.name }}</td>
+    <td>{{ i.date }}</td>
+    <td>&nbsp;{{ i.complaint }}</td>
+      {% if i.reply == "pending" %}
+          <td colspan="2"><p><a href="/send_reply_HOD/{{ i.id }}" class="btn btn-dark" style="width: 80%">SEND REPLY</a></p></td>
+      {% else %}
+    <td>{{ i.reply }}</td>
+    <td>{{ i.reply_date }}&nbsp;</td>
+  {% endif %}
+  </tr>
+    {% endfor %}
+</table>
+
+</form>
+</body>
+</html>
+{% endblock %}

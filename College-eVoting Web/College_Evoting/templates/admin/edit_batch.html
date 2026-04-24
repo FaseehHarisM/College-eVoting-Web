@@ -1,0 +1,60 @@
+{% extends  'admin/index.html'%}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+      <script>
+        function calculateEndYear() {
+            var startYear = document.getElementById("textfield").value;
+            var duration = document.getElementById("textfield3").value;
+            if (startYear && duration) {
+                document.getElementById("textfield2").value = parseInt(startYear) + parseInt(duration);
+            }
+        }
+    </script>
+</head>
+<body>
+<form action="/edit_batch_post/{{ data.id }}" method="post">
+  <table width="357" border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+  <tr>
+    <td><b>START YEAR</b></td>
+{#    <td><label for="textfield2"></label>#}
+{#      <input type="text" name="textfield" value="{{ data.start_year }}" id="textfield" /></td>#}
+       <td>
+      <select name="textfield" id="textfield" class="form-control" required>
+          {% for foo in r %}
+          <option {% if data.start_year == foo %}selected{% endif %}>{{ foo }}</option>
+          {% endfor %}
+
+      </select></td>
+  </tr>
+
+   <tr>
+            <td><b>CHOOSE DURATION</b></td>
+            <td>
+                <select name="textfield3" id="textfield3" class="form-control" required onchange="calculateEndYear()">
+                    <option value="2">2 years</option>
+                    <option value="3">3 years</option>
+                    <option value="4">4 years</option>
+                </select>
+            </td>
+        </tr>
+
+  <tr>
+    <td><b>END YEAR</b></td>
+    <td><label for="textfield3"></label>
+      <input type="text" name="textfield2" value="{{ data.end_year }}" class="form-control" id="textfield2" /></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+      <input type="submit" name="button" id="button" class="btn btn-dark" value="UPDATE" />
+    </div></td>
+    </tr>
+    </table>
+</form>
+</body>
+</html>
+{% endblock %}

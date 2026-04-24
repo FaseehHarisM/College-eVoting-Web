@@ -1,0 +1,95 @@
+
+{% extends  'HOD/index.html'%}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form action="/add_student_post" method="post" enctype="multipart/form-data">
+    <table border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+  <tr>
+    <td><b>NAME</b></td>
+    <td><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield" class="form-control" required /></td>
+  </tr>
+    <tr>
+    <td><b>PHOTO</b></td>
+    <td><label for="textfield"></label>
+      <input type="file" name="f" id="f" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <td><b>ADMISSION NUMBER</b></td>
+    <td><label for="textfield2"></label>
+      <input type="text" name="textfield2" id="textfield2" class="form-control" required /></td>
+  </tr>
+     <tr>
+    <td><b>EMAIL</b></td>
+    <td><label for="textfield3"></label>
+      <input type="text" name="textfield3" id="textfield3" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>PHONE NUMBER</b></td>
+    <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" id="textfield4" pattern="[6-9][0-9]{9}" class="form-control" /></td>
+  </tr>
+  <tr>
+    <td><b>PIN</b></td>
+    <td><label for="textfield5"></label>
+      <input type="text" name="textfield5" id="textfield5" class="form-control" pattern="[0-9][0-9]{5}" /></td>
+  </tr>
+  <tr>
+    <td><b>PO</b></td>
+    <td><label for="textfield6"></label>
+      <input type="text" name="textfield6" id="textfield6" class="form-control" required /></td>
+  </tr>
+  <tr>
+    <td><b>SEMESTER</b></td>
+    <td><label for="textfield7"></label>
+       <select name="sem" class="form-control" required>
+            <option value="1">1st semester</option>
+            <option value="2">2nd semester</option>
+            <option value="3">3rd semester</option>
+            <option value="4">4th semester</option>
+            <option value="5">5th semester</option>
+            <option value="6">6th semester</option>
+            <option value="7">7th semester</option>
+            <option value="8">8th semester</option>
+
+        </select></td>
+  </tr>
+  <tr>
+    <td><b>COURSE</b></td>
+    <td><label for="textfield8"></label>
+        <select name="course" class="form-control" required>
+            {% for i in data1 %}
+            <option value="{{ i.id }}">{{ i.DEPARTMENT.name }}-{{ i.coursename }}</option>
+            {% endfor %}
+
+
+        </select></td>
+  </tr>
+  <tr>
+    <td><b>BATCH</b></td>
+<td>   <select name="batch" class="form-control" required>
+            {% for i in data %}
+            <option value="{{ i.id }}">{{ i.start_year }} - {{ i.end_year }}</option>
+            {% endfor %}
+
+
+        </select></td>
+  </tr>
+  <tr>
+    <td colspan="2"><div align="center">
+        <input type="submit" name="button" id="button" value="ADD" class="btn btn-dark" />
+    </div></td>
+    </tr>
+    </table>
+
+</form>
+</body>
+</html>
+{% endblock %}

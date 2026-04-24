@@ -1,0 +1,59 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script>
+        function calculateEndYear() {
+            var startYear = document.getElementById("textfield").value;
+            var duration = document.getElementById("textfield3").value;
+            if (startYear && duration) {
+                document.getElementById("textfield2").value = parseInt(startYear) + parseInt(duration);
+            }
+        }
+    </script>
+</head>
+<body>
+<form method="post" action="/add_batch_post">
+    <table border="1" class="table table-bordered shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+        <tr>
+            <td><b>START YEAR</b></td>
+            <td>
+                <select name="textfield" id="textfield" class="form-control" required onchange="calculateEndYear()">
+                    {% for foo in r %}
+                    <option value="{{ foo }}">{{ foo }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><b>CHOOSE DURATION</b></td>
+            <td>
+                <select name="textfield3" id="textfield3" class="form-control" required onchange="calculateEndYear()">
+                    <option>select</option>
+                    <option value="2">2 years</option>
+                    <option value="3">3 years</option>
+                    <option value="4">4 years</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <th>END YEAR</th>
+            <td><input type="text" readonly name="textfield2" id="textfield2"  class="form-control" required></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div align="center">
+                    <input type="submit" name="button" id="button" value="ADD" class="btn btn-dark" />
+                </div>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>
+
+{% endblock %}
